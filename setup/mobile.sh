@@ -12,7 +12,7 @@ haxelib git funkin.vis https://github.com/FunkinCrew/funkVis 22b1ce089dd924f15cd
 haxelib git hxcpp https://github.com/Psych-Slice/hxcpp.git 65b851f749a10c1df34f2ef55836bdec67ee81c2 --quiet --skip-dependencies
 
 haxelib git openfl https://github.com/FunkinCrew/openfl.git 3c6fd283cf9061b2af5f4b12f8f060871ad89d57 --quiet --skip-dependencies
-haxelib git lime https://github.com/Psych-Slice/lime-pslice.git c6ed780a33cfc07d3fd2fd7325c1428236bc4b61 --quiet
+haxelib git lime https://github.com/FunkinCrew/lime.git 4630c78319cbfed9b7780372627924a8ba0a462c --quiet --skip-dependencies
 
 haxelib install flixel-addons 3.3.2 --quiet --skip-dependencies
 haxelib install flixel-tools 1.5.1 --quiet --skip-dependencies
