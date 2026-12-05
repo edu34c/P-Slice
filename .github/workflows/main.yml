@@ -1,4 +1,3 @@
-
 name: Build the game
 
 on:
@@ -14,7 +13,7 @@ jobs:
     uses: ./.github/workflows/dependencies.yml
     with:
       os: ubuntu-24.04
-      CACHE_NAME: P-Slice.1.0.mobile-cache
+      CACHE_NAME: P-Slice.1.0.mobile-cache-openfl-9.5.0-exp1
       setupScript: sh ./setup/mobile.sh
 
   BuildMobile:
@@ -28,9 +27,9 @@ jobs:
             os: ubuntu-24.04
             exportPath: android
             buildArgs: "android"
-            cacheLibrariesPath: P-Slice.1.0.mobile-cache
+            cacheLibrariesPath: P-Slice.1.0.mobile-cache-openfl-9.5.0-exp1
             artifactName: C-Slice-Engine-Android
-            cachePath: P-Slice.1.0.build-android
+            cachePath: P-Slice.1.0.build-android-openfl-9.5.0-exp1
             artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
     uses: ./.github/workflows/build.yml
     secrets: inherit
@@ -42,4 +41,4 @@ jobs:
       artifactName: ${{ matrix.artifactName }}
       cacheLibrariesPath: ${{ matrix.cacheLibrariesPath }}
       artifactPath: ${{ matrix.artifactPath }}
-      cachePath: ${{matrix.cachePath}} 
+      cachePath: ${{matrix.cachePath}}
