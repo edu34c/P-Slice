@@ -73,6 +73,14 @@ jobs:
           git submodule init
           git submodule sync
           git submodule update
+          BX_SIMD_FILE="project/lib/bx/include/bx/inline/simd128_ref.inl"
+          test -f "$BX_SIMD_FILE"
+          grep -q 'simd128_ref_t result;' "$BX_SIMD_FILE"
+          sed -i 's/simd128_ref_t result;/simd128_ref_t result{};/g' "$BX_SIMD_FILE"
+          if grep -q 'simd128_ref_t result;' "$BX_SIMD_FILE"; then
+            echo "BX SIMD initialization patch was not applied."
+            exit 1
+          fi
           cd ../../..
           haxelib run lime rebuild cpp -64 -release -clean
 
