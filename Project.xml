@@ -19,7 +19,9 @@
 	<set name="APP_ID" value="0x0100f6c013bbc000" />
 	<meta build-number="343" />
 	<config type="android" gradle-version="8.10.2" gradle-plugin="8.8.0" ndkVersion="27.3"
-		minimum-sdk-version="26" target-sdk-version="35"  />
+		minimum-sdk-version="29" target-sdk-version="35"  />
+	<!-- Keep hxcpp native compilation aligned with Android 10 / API 29. -->
+	<haxedef name="HXCPP_ANDROID_PLATFORM" value="29" if="android" />
 	<!-- NOTE TO SELF: DISABLE THIS IF ISSUES ARE FOUND -->
 	<haxedef name="LINC_LUA_RELATIVE_DYNAMIC_LIB" /> <!-- stable luas PUT AFTER FIRST LINE WITH APP
 	NAME AND ETC -->
