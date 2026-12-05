@@ -29,7 +29,6 @@ on:
 env:
   HAXE_VERSION: 4.3.6
   PROJECT_NAME: PSliceEngine
-  HXCPP_CXX_STANDARD: 20
 
 jobs:
   build:
@@ -75,6 +74,23 @@ jobs:
           git submodule sync
           git submodule update
           cd ../../..
+          cat > "$HOME/.hxcpp_config.xml" <<'EOF'
+          <xml>
+            <section id="vars">
+              <set name="HXCPP_NO_CPP11" value="1"/>
+            </section>
+            <section id="exes">
+              <compiler id="linux">
+                <cppflag value="-std=c++20"/>
+              </compiler>
+              <compiler id="android-gcc">
+                <cppflag value="-std=c++20"/>
+              </compiler>
+            </section>
+          </xml>
+          EOF
+          echo "HXCPP compiler configuration:"
+          cat "$HOME/.hxcpp_config.xml"
           haxelib run lime rebuild cpp -64 -release -clean -verbose
 
       - name: Configure Android
