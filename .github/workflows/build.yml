@@ -75,7 +75,7 @@ jobs:
           git submodule update
           cd ../../..
           export CXXFLAGS="${CXXFLAGS:-} -std=c++14"
-          haxelib run lime rebuild cpp -64 -release -clean
+          haxelib run lime rebuild cpp -64 -release -clean -verbose
 
       - name: Configure Android
         if: inputs.exportPath == 'android'
