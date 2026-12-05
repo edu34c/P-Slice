@@ -81,7 +81,7 @@ jobs:
             </section>
             <section id="exes">
               <compiler id="linux">
-                <cppflag value="-std=c++20"/>
+                <cppflag value="-std=c++17"/>
               </compiler>
               <compiler id="android-gcc">
                 <cppflag value="-std=c++20"/>
