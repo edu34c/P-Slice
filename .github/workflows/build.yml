@@ -100,6 +100,10 @@ jobs:
           haxelib run lime config ANDROID_NDK_ROOT $ANDROID_NDK_HOME
           haxelib run lime config JAVA_HOME $JAVA_HOME_17_X64
           haxelib run lime config ANDROID_SETUP true
+
+      - name: Rebuild Lime Android native libraries
+        if: inputs.exportPath == 'android'
+        run: haxelib run lime rebuild android -clean
           cat << 'EOF' > ./setup/google-services.json
           {
             "project_info": {
