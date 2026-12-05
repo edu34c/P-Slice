@@ -29,6 +29,7 @@ on:
 env:
   HAXE_VERSION: 4.3.6
   PROJECT_NAME: PSliceEngine
+  HXCPP_CXX_STANDARD: 20
 
 jobs:
   build:
@@ -74,7 +75,6 @@ jobs:
           git submodule sync
           git submodule update
           cd ../../..
-          export HXCPP_CXX_STANDARD=20
           haxelib run lime rebuild cpp -64 -release -clean -verbose
 
       - name: Configure Android
