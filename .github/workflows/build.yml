@@ -125,9 +125,13 @@ jobs:
 
       - name: Rebuild Lime Android native libraries
         if: inputs.exportPath == 'android'
+        env:
+          HXCPP_ANDROID_PLATFORM: 29
         run: haxelib run lime rebuild android -clean
 
       - name: Compile
+        env:
+          HXCPP_ANDROID_PLATFORM: 29
         run: haxelib run lime build ${{ inputs.buildArgs }}
 
       - name: Sign and rename Android APK
