@@ -29,7 +29,7 @@ jobs:
             buildArgs: "android"
             cacheLibrariesPath: P-Slice.1.0.mobile-cache-openfl-9.5.0-exp3
             artifactName: C-Slice-Engine-Android
-            cachePath: P-Slice.1.0.build-android-openfl-9.5.0-exp3
+            cachePath: P-Slice.1.0.build-android-openfl-9.5.0-exp4
             artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
     uses: ./.github/workflows/build.yml
     secrets: inherit
