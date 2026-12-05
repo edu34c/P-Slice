@@ -74,7 +74,7 @@ jobs:
           git submodule sync
           git submodule update
           cd ../../..
-          export CXXFLAGS="${CXXFLAGS:-} -std=c++14"
+          export HXCPP_CXX_STANDARD=20
           haxelib run lime rebuild cpp -64 -release -clean -verbose
 
       - name: Configure Android
